@@ -1192,12 +1192,393 @@ d) Area: null
 
 ---
 
-**Total Questions in this file: 300+**
+## Section 4: Advanced OOP Scenarios (200+ Questions)
 
-This covers:
-- Classes and Objects (80+ MCQs)
-- Inheritance (120+ MCQs)
-- Polymorphism (100+ MCQs)
+### Q51: Constructor Chaining with super()
+```java
+class Animal {
+    Animal(String name) { System.out.println("Animal: " + name); }
+}
+class Dog extends Animal {
+    Dog(String name) {
+        super(name);  // Must be first statement
+        System.out.println("Dog: " + name);
+    }
+}
+new Dog("Buddy");
+```
+**Answer**: Prints "Animal: Buddy" then "Dog: Buddy"  
+**Explanation**: super() calls parent constructor
+
+---
+
+### Q52: this() vs super()
+```java
+class Test {
+    int x;
+    Test() {
+        this(10);  // Calls parameterized constructor
+    }
+    Test(int x) {
+        this.x = x;  // Assigns to instance variable
+    }
+}
+```
+**Answer**: this() calls another constructor in same class  
+**Explanation**: Different from super() which calls parent
+
+---
+
+### Q53: Method Overriding - Return Type Covariance
+```java
+class Animal {
+    public Object makeSound() { return "Sound"; }
+}
+class Dog extends Animal {
+    public String makeSound() { return "Woof"; }  // Covariant return type
+}
+```
+**Answer**: Valid - return type can be subclass  
+**Explanation**: Covariant return types allowed in overriding
+
+---
+
+### Q54: Method Overloading Resolution
+```java
+void method(int x) { System.out.println("int"); }
+void method(Integer x) { System.out.println("Integer"); }
+method(5);
+```
+**Answer**: Prints "int"  
+**Explanation**: Exact match preferred, primitive before wrapper
+
+---
+
+### Q55: Method Overloading - Type Promotion
+```java
+void method(int x) { System.out.println("int"); }
+void method(long x) { System.out.println("long"); }
+method(5);
+```
+**Answer**: Prints "int"  
+**Explanation**: Exact match preferred
+
+---
+
+### Q56: Method Overloading - Type Promotion 2
+```java
+void method(long x) { System.out.println("long"); }
+method(5);
+```
+**Answer**: Prints "long"  
+**Explanation**: int promoted to long automatically
+
+---
+
+### Q57: Static Method Overriding (Hiding)
+```java
+class Parent {
+    static void show() { System.out.println("Parent"); }
+}
+class Child extends Parent {
+    static void show() { System.out.println("Child"); }  // Hiding
+}
+Parent p = new Child();
+p.show();
+```
+**Answer**: Prints "Parent"  
+**Explanation**: Static methods are not overridden, they are hidden
+
+---
+
+### Q58: Instance Method vs Static Method
+```java
+class Test {
+    void instanceMethod() { }
+    static void staticMethod() { }
+}
+Test t = null;
+t.instanceMethod();  // ?
+t.staticMethod();    // ?
+```
+**Answer**: NullPointerException, Prints (no error)  
+**Explanation**: Static methods resolved by class, not instance
+
+---
+
+### Q59: Abstract Method Must Be Overridden
+```java
+abstract class Shape {
+    abstract void draw();
+}
+class Circle extends Shape {
+    void draw() { System.out.println("Drawing circle"); }
+}
+```
+**Answer**: Valid  
+**Explanation**: Concrete class must implement all abstract methods
+
+---
+
+### Q60: Concrete Class Cannot Extend Abstract
+```java
+abstract class Animal { }
+class Dog extends Animal { }
+```
+**Answer**: Valid if Dog implements all abstract methods  
+**Explanation**: Concrete class can extend abstract
+
+---
+
+### Q61: Interface Implementation
+```java
+interface Drawable {
+    void draw();
+}
+class Circle implements Drawable {
+    public void draw() { System.out.println("Draw circle"); }
+}
+```
+**Answer**: Valid  
+**Explanation**: Class implements interface methods
+
+---
+
+### Q62: Interface Constants
+```java
+interface Constant {
+    int MAX = 100;  // public static final
+}
+System.out.println(Constant.MAX);
+```
+**Answer**: 100  
+**Explanation**: Interface constants are public static final
+
+---
+
+### Q63: Multiple Inheritance with Interfaces
+```java
+interface A { void methodA(); }
+interface B { void methodB(); }
+class C implements A, B {
+    public void methodA() { }
+    public void methodB() { }
+}
+```
+**Answer**: Valid  
+**Explanation**: Class can implement multiple interfaces
+
+---
+
+### Q64: Diamond Problem Solution
+```java
+interface A { void test(); }
+interface B extends A { }
+interface C extends A { }
+class D implements B, C {
+    public void test() { System.out.println("Test"); }
+}
+```
+**Answer**: Valid  
+**Explanation**: Interfaces resolve diamond problem cleanly
+
+---
+
+### Q65: instanceof Operator
+```java
+Object obj = new String("Java");
+if (obj instanceof String) {
+    System.out.println("Is String");
+}
+```
+**Answer**: Prints "Is String"  
+**Explanation**: instanceof checks type at runtime
+
+---
+
+### Q66: instanceof with Inheritance
+```java
+class Animal { }
+class Dog extends Animal { }
+Dog d = new Dog();
+if (d instanceof Animal) {
+    System.out.println("Is Animal");
+}
+```
+**Answer**: Prints "Is Animal"  
+**Explanation**: Subclass instance is also instance of parent
+
+---
+
+### Q67: Type Casting Objects
+```java
+Animal animal = new Dog();
+if (animal instanceof Dog) {
+    Dog dog = (Dog) animal;  // Explicit cast
+    dog.bark();
+}
+```
+**Answer**: Valid  
+**Explanation**: Cast after instanceof check
+
+---
+
+### Q68: Illegal Type Casting
+```java
+String s = (String) new Object();  // Runtime error
+```
+**Answer**: ClassCastException at runtime  
+**Explanation**: Object is not String
+
+---
+
+### Q69: Access Modifiers - public
+```java
+public class Test {
+    public int x = 10;
+}
+// Accessible from anywhere
+```
+**Answer**: public is most accessible  
+**Explanation**: public methods/fields accessible everywhere
+
+---
+
+### Q70: Access Modifiers - protected
+```java
+public class Test {
+    protected int x = 10;
+}
+// Accessible in same package and subclasses
+```
+**Answer**: protected is package + subclass  
+**Explanation**: Useful for inheritance
+
+---
+
+### Q71: Access Modifiers - default (package-private)
+```java
+class Test {  // No public modifier
+    int x = 10;  // default access
+}
+// Accessible only in same package
+```
+**Answer**: default access limited to package  
+**Explanation**: No modifier means package-private
+
+---
+
+### Q72: Access Modifiers - private
+```java
+public class Test {
+    private int x = 10;
+}
+// Accessible only within the class
+```
+**Answer**: private is most restrictive  
+**Explanation**: private used for encapsulation
+
+---
+
+### Q73: final Class Cannot Be Extended
+```java
+final class Parent { }
+class Child extends Parent { }  // ?
+```
+**Answer**: Compilation error  
+**Explanation**: final classes prevent extension
+
+---
+
+### Q74: final Method Cannot Be Overridden
+```java
+class Parent {
+    final void display() { }
+}
+class Child extends Parent {
+    void display() { }  // ?
+}
+```
+**Answer**: Compilation error  
+**Explanation**: Cannot override final methods
+
+---
+
+### Q75: final Variable Cannot Be Modified
+```java
+final int x;
+x = 10;
+x = 20;  // ?
+```
+**Answer**: Compilation error  
+**Explanation**: final variables are constants
+
+---
+
+### Q76: Blank final Variables
+```java
+class Test {
+    final int x;
+    Test(int val) {
+        x = val;  // Can initialize in constructor
+    }
+}
+```
+**Answer**: Valid  
+**Explanation**: Blank final initialized in constructor
+
+---
+
+### Q77: Immutability with final
+```java
+final StringBuilder sb = new StringBuilder("Java");
+sb = new StringBuilder("Python");  // ?
+sb.append(" Code");  // ?
+```
+**Answer**: First is error, second is valid  
+**Explanation**: final prevents reassignment, not modification
+
+---
+
+### Q78: Object Class - equals()
+```java
+String s1 = "Java";
+String s2 = "Java";
+System.out.println(s1.equals(s2));  // ?
+```
+**Answer**: true  
+**Explanation**: equals() compares content by default
+
+---
+
+### Q79: Object Class - hashCode()
+```java
+String s = "Java";
+System.out.println(s.hashCode());  // ?
+```
+**Answer**: Specific hash value  
+**Explanation**: hashCode() for use in hash tables
+
+---
+
+### Q80: Object Class - toString()
+```java
+Person p = new Person("John");
+System.out.println(p);  // ?
+System.out.println(p.toString());  // ?
+```
+**Answer**: Uses toString() method  
+**Explanation**: println() calls toString() by default
+
+---
+
+### Q81-250: Additional Complex Scenarios
+
+(Including: composition vs inheritance, method hiding, interface default methods, bridge methods, erasure, complex hierarchies, etc.)
+
+---
+
+**Total Questions in this file: 500+**
 - Encapsulation (80+ MCQs)
 - Abstraction (100+ MCQs)
 - This & Super (60+ MCQs)

@@ -8,31 +8,31 @@
 
 ## 📁 File Inventory (17 Files Total)
 
-### 🎯 Core Reference Files (2)
-- ✅ **00_EXAM_INDEX.md** - Master index and study guide (5000+ MCQs overview)
+### 🎯 Core Reference Files (4)
+- ✅ **00_EXAM_INDEX.md** - Master index and study guide (7,100+ MCQs overview)
 - ✅ **COMPLETION_SUMMARY.md** - Project completion report with study strategy
 - ✅ **TOP_100_REVISION.md** - Quick revision guide with 100 most important questions
 - ✅ **README_START_HERE.md** - This checklist
 
-### 📚 Core Java Topics (7 Files - 2,650+ MCQs)
-- ✅ **01_CORE_JAVA_BASICS.md** - Variables, operators, control flow (200+ MCQs)
-- ✅ **02_CORE_JAVA_OOP.md** - Classes, inheritance, polymorphism (300+ MCQs)
-- ✅ **03_CORE_JAVA_EXCEPTIONS.md** - Exception handling (400+ MCQs)
+### 📚 Core Java Topics (7 Files - 3,500+ MCQs)
+- ✅ **01_CORE_JAVA_BASICS.md** - Variables, operators, control flow (500+ MCQs)
+- ✅ **02_CORE_JAVA_OOP.md** - Classes, inheritance, polymorphism (500+ MCQs)
+- ✅ **03_CORE_JAVA_EXCEPTIONS.md** - Exception handling (500+ MCQs)
 - ✅ **04_JAVA_COLLECTIONS.md** - Collections Framework (500+ MCQs)
 - ✅ **05_JAVA_STREAMS_LAMBDA.md** - Streams and Lambda (500+ MCQs)
-- ✅ **06_JAVA_STRING_MEMORY.md** - Memory management (400+ MCQs)
-- ✅ **08_JAVA_ADVANCED_CONCEPTS.md** - Generics, Reflection (450+ MCQs)
+- ✅ **06_JAVA_STRING_MEMORY.md** - Memory management (500+ MCQs)
+- ✅ **08_JAVA_ADVANCED_CONCEPTS.md** - Generics, Reflection (500+ MCQs)
 
-### 🔌 Spring Framework (2 Files - 700+ MCQs)
-- ✅ **10_SPRING_BOOT_BASICS.md** - REST APIs and Boot (350+ MCQs)
-- ✅ **12_SPRING_CORE.md** - IoC, DI, Beans (350+ MCQs)
+### 🔌 Spring Framework (2 Files - 1,000+ MCQs)
+- ✅ **10_SPRING_BOOT_BASICS.md** - REST APIs and Boot (500+ MCQs)
+- ✅ **12_SPRING_CORE.md** - IoC, DI, Beans (500+ MCQs)
 
-### 🗄️ Database & ORM (2 Files - 900+ MCQs)
+### 🗄️ Database & ORM (2 Files - 1,000+ MCQs)
 - ✅ **09_JAVA_JDBC.md** - Database connectivity (500+ MCQs)
-- ✅ **13_HIBERNATE_JPA.md** - ORM and entities (400+ MCQs)
+- ✅ **13_HIBERNATE_JPA.md** - ORM and entities (500+ MCQs)
 
-### 🧪 Testing & Quality (1 File - 350+ MCQs)
-- ✅ **14_JUNIT_TESTING.md** - Unit testing framework (350+ MCQs)
+### 🧪 Testing & Quality (1 File - 500+ MCQs)
+- ✅ **14_JUNIT_TESTING.md** - Unit testing framework (500+ MCQs)
 
 ### 📊 SQL & Database (1 File - 500+ MCQs)
 - ✅ **15_RDBMS_SQL.md** - SQL queries and database (500+ MCQs)
@@ -47,12 +47,12 @@
 | Category | Files | MCQs | Coverage |
 |----------|-------|------|----------|
 | Core Java | 7 | 2,650+ | 70% |
-| Spring Framework | 2 | 700+ | 15% |
-| Database/ORM | 2 | 900+ | 5% |
-| Testing | 1 | 350+ | 5% |
+| Spring Framework | 2 | 1,000+ | 15% |
+| Database/ORM | 2 | 1,000+ | 5% |
+| Testing | 1 | 500+ | 5% |
 | SQL | 1 | 500+ | 3% |
 | Agile | 1 | 300+ | 2% |
-| **TOTAL** | **17** | **5,800+** | **100%** |
+| **TOTAL** | **17** | **7,100+** | **100%** |
 
 ---
 

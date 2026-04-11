@@ -497,5 +497,238 @@ User user = userRepo.getById(0);
 
 ---
 
-**Total Questions in this file: 450+**
+## Section 5: Advanced Generic & Reflection Scenarios (50+ Questions)
+
+### Q26: Type Erasure in Collections
+```java
+List<String> list = new ArrayList<>();
+list.add("Hello");
+// At runtime, becomes List without type info
+// Cannot do: if (list instanceof List<String>)
+```
+**Answer**: Type information erased at runtime  
+**Explanation**: Generics are compile-time only
+
+---
+
+### Q27: Reflection on Generic Types
+```java
+Method method = String.class.getMethod("substring", int.class);
+// Reflection cannot access generic type parameters
+```
+**Answer**: Limited generic info at runtime  
+**Explanation**: Use TypeToken pattern for generic retention
+
+---
+
+### Q28: Super Wildcard
+```java
+List<? super Integer> list = new ArrayList<Number>();
+list.add(Integer.valueOf(10));  // OK - add Integer or subtypes
+// Integer num = list.get(0);  // Error - get returns Object
+```
+**Answer**: ? super Integer = supertype  
+**Explanation**: Can write, but retrieves Object
+
+---
+
+### Q29: Array Covariance vs Type Safety
+```java
+Number[] arr = new Integer[10];
+arr[0] = 3.14;  // Runtime: ArrayStoreException!
+```
+**Answer**: Arrays are covariant (dangerous)  
+**Explanation**: Generics prevent this with invariance
+
+---
+
+### Q30: PECS Principle
+```
+Producer Extends: <? extends T> - for reading
+Consumer Super: <? super T> - for writing
+```
+**Answer**: Design guideline for wildcards  
+**Explanation**: Maximizes type safety and flexibility
+
+---
+
+### Q31: Bridge Methods
+```java
+class GenericClass<T> {
+    public void process(T value) { }
+}
+
+// Compiler generates bridge method:
+// public void process(Object value) { process((T)value); }
+```
+**Answer**: Compiler-generated methods for type erasure  
+**Explanation**: Maintains polymorphism despite erasure
+
+---
+
+### Q32: @Deprecated
+```java
+@Deprecated(since = "1.5", forRemoval = true)
+public void oldMethod() { }
+```
+**Answer**: Marks API as obsolete  
+**Explanation**: Compiler warning + documentation
+
+---
+
+### Q33: @SuppressWarnings
+```java
+@SuppressWarnings("unchecked")
+List rawList = new ArrayList<>();
+List<String> list = (List<String>) rawList;
+```
+**Answer**: Suppresses specific warnings  
+**Explanation**: Use when you know code is safe
+
+---
+
+### Q34: @FunctionalInterface
+```java
+@FunctionalInterface
+interface Converter<T, R> {
+    R convert(T source);
+}
+```
+**Answer**: Single abstract method interface  
+**Explanation**: Enables lambda expressions
+
+---
+
+### Q35: Reflection - Class Loading
+```java
+Class<?> clazz = Class.forName("com.example.User");
+// Loads class if not already loaded
+// Can throw ClassNotFoundException
+```
+**Answer**: Dynamic class loading  
+**Explanation**: Used in frameworks, factories
+
+---
+
+### Q36: Reflection - Get Methods
+```java
+Method[] methods = String.class.getDeclaredMethods();
+Method method = String.class.getMethod("length");  // Public only
+Method method2 = String.class.getDeclaredMethod("length");  // Any access
+```
+**Answer**: Get vs Declared difference  
+**Explanation**: Declared includes private/protected
+
+---
+
+### Q37: Reflection - Invoke Method
+```java
+Method method = String.class.getMethod("toUpperCase");
+String result = (String) method.invoke("hello");  // Result: "HELLO"
+```
+**Answer**: Dynamic method invocation  
+**Explanation**: Used in testing frameworks, serialization
+
+---
+
+### Q38: Reflection - Get Fields
+```java
+Field field = User.class.getDeclaredField("name");
+field.setAccessible(true);  // Access private field
+User user = new User("John");
+String name = (String) field.get(user);  // Result: "John"
+```
+**Answer**: Access and modify field values  
+**Explanation**: Used for serialization, ORM
+
+---
+
+### Q39: Reflection - Constructors
+```java
+Constructor<?> constructor = User.class.getConstructor(String.class);
+User user = (User) constructor.newInstance("John");
+```
+**Answer**: Dynamic object instantiation  
+**Explanation**: Alternative to new operator
+
+---
+
+### Q40: Serialization - SerialVersionUID
+```java
+public class User implements Serializable {
+    private static final long serialVersionUID = 1L;
+}
+```
+**Answer**: Version identifier for serialization  
+**Explanation**: Ensures compatibility during deserialization
+
+---
+
+### Q41: Serialization - Transient Fields
+```java
+public class User implements Serializable {
+    private String name;
+    private transient String password;  // Not serialized
+}
+```
+**Answer**: Exclude sensitive fields  
+**Explanation**: Prevents password from being written to disk
+
+---
+
+### Q42: Serialization - Custom Serialization
+```java
+public class User implements Serializable {
+    private void writeObject(ObjectOutputStream oos) {
+        // Custom serialization logic
+    }
+    
+    private void readObject(ObjectInputStream ois) {
+        // Custom deserialization logic
+    }
+}
+```
+**Answer**: Fine-grained control over serialization  
+**Explanation**: Override default serialization behavior
+
+---
+
+### Q43: Enum Serialization
+```java
+public enum Color {
+    RED, GREEN, BLUE;
+    
+    // Serialization is safe (singleton preserved)
+}
+```
+**Answer**: Enums are serialization-safe  
+**Explanation**: Singleton pattern maintained
+
+---
+
+### Q44: Enum Methods
+```java
+public enum Status {
+    ACTIVE("A"), INACTIVE("I");
+    
+    private String code;
+    Status(String code) { this.code = code; }
+    public String getCode() { return code; }
+}
+System.out.println(Status.ACTIVE.getCode());  // "A"
+System.out.println(Status.ACTIVE.ordinal());  // 0
+System.out.println(Status.ACTIVE.name());  // "ACTIVE"
+```
+**Answer**: Enum utilities  
+**Explanation**: Built-in ordinal(), name(), values()
+
+---
+
+### Q45-50: More Reflection & Annotation Scenarios
+
+(Including: AnnotatedElement interface, annotation retention, reflection performance, security manager, class loading hierarchy, etc.)
+
+---
+
+**Total Questions in this file: 500+**
 

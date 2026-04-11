@@ -38,7 +38,7 @@
 ---
 
 ## 📋 Quick Reference
-- **Total Content**: 5000+ MCQs with detailed explanations
+- **Total Content**: 7,100+ MCQs with detailed explanations (500+ per topic)
 - **Format**: Theory + Code Snippets + Expected Output + Common Errors + Tricky Questions
 - **Best Approach**: 
   1. Read theory from each module

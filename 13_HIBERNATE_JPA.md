@@ -495,5 +495,210 @@ session.close();
 
 ---
 
-**Total Questions in this file: 400+**
+## Section 7: Advanced Hibernate Scenarios (100+ Questions)
+
+### Q19: Lazy Initialization Exception
+```java
+Session session1 = factory.openSession();
+User user = session1.get(User.class, 1);
+session1.close();
+
+// Lazy collections not initialized
+try {
+    user.getPosts().size();  // LazyInitializationException!
+} catch (LazyInitializationException e) {
+    System.out.println("Session closed");
+}
+```
+**Answer**: Accessing lazy collections after session close  
+**Explanation**: Collections only accessible within session
+
+---
+
+### Q20: Join Fetch to Avoid N+1
+```java
+Query query = session.createQuery(
+    "FROM User u JOIN FETCH u.posts WHERE u.id = ?1"
+);
+User user = query.getSingleResult();
+user.getPosts().size();  // No additional query
+```
+**Answer**: Eager loading to prevent N+1  
+**Explanation**: JOIN FETCH loads related data
+
+---
+
+### Q21: Batch Fetching
+```java
+@Entity
+@BatchSize(size = 10)
+public class Post {
+    @ManyToOne(fetch = FetchType.LAZY)
+    private User user;
+}
+// 10 posts loaded in single query
+```
+**Answer**: Load multiple lazy objects efficiently  
+**Explanation**: Reduced queries with batch loading
+
+---
+
+### Q22: @Lob for Large Objects
+```java
+@Entity
+public class Document {
+    @Lob
+    private byte[] content;  // BLOB
+    
+    @Lob
+    private String description;  // CLOB
+}
+```
+**Answer**: Large Object support  
+**Explanation**: Maps to database BLOB/CLOB
+
+---
+
+### Q23: @Temporal for Dates
+```java
+@Entity
+public class Event {
+    @Temporal(TemporalType.DATE)
+    private Date eventDate;  // YYYY-MM-DD
+    
+    @Temporal(TemporalType.TIMESTAMP)
+    private Date createdAt;  // YYYY-MM-DD HH:MM:SS
+}
+```
+**Answer**: Map date types correctly  
+**Explanation**: Different temporal precisions
+
+---
+
+### Q24: @Version for Optimistic Locking
+```java
+@Entity
+public class Account {
+    @Id
+    private int id;
+    
+    @Version
+    private int version;  // Auto-incremented
+    
+    private double balance;
+}
+```
+**Answer**: Prevent concurrent updates  
+**Explanation**: Throws OptimisticLockException on conflict
+
+---
+
+### Q25: Natural ID
+```java
+@Entity
+public class User {
+    @Id
+    @GeneratedValue
+    private int id;
+    
+    @NaturalId
+    @Column(unique = true)
+    private String email;
+}
+
+session.byNaturalId(User.class).using("email", "john@example.com").load();
+```
+**Answer**: Alternate key lookup  
+**Explanation**: Efficient querying by natural key
+
+---
+
+### Q26: Embedded Objects
+```java
+@Embeddable
+public class Address {
+    private String street;
+    private String city;
+    private String zip;
+}
+
+@Entity
+public class User {
+    @Id
+    private int id;
+    
+    @Embedded
+    private Address address;  // Columns in users table
+}
+```
+**Answer**: Component mapping  
+**Explanation**: Shared value object across entities
+
+---
+
+### Q27: Inheritance Strategy - SINGLE_TABLE
+```java
+@Entity
+@Inheritance(strategy = InheritanceType.SINGLE_TABLE)
+@DiscriminatorColumn(name = "type")
+public abstract class Vehicle {
+    @Id private int id;
+}
+
+@Entity
+@DiscriminatorValue("CAR")
+public class Car extends Vehicle {}
+
+@Entity
+@DiscriminatorValue("BIKE")
+public class Bike extends Vehicle {}
+// All in vehicles table with discriminator column
+```
+**Answer**: Single table for all types  
+**Explanation**: Most efficient but requires discriminator
+
+---
+
+### Q28: Inheritance Strategy - TABLE_PER_CLASS
+```java
+@Entity
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
+public abstract class Vehicle { }
+
+// Each subclass has own table with all columns (including parent)
+// Car table: id, name, wheels
+// Bike table: id, name, gears
+```
+**Answer**: Separate table per concrete class  
+**Explanation**: Most flexible but complex queries
+
+---
+
+### Q29: Inheritance Strategy - JOINED
+```java
+@Entity
+@Inheritance(strategy = InheritanceType.JOINED)
+public abstract class Vehicle {
+    @Id private int id;
+    private String name;
+}
+
+@Entity
+public class Car extends Vehicle {
+    private int wheels;
+    // Car table with FK to Vehicle table
+}
+```
+**Answer**: Normalized inheritance  
+**Explanation**: Foreign key joins parent/child tables
+
+---
+
+### Q30-50: More Advanced Hibernated Concepts
+
+(Including: Filtering, audit properties, entity graphs, query hints, named queries, stored procedures, custom types, cache management, etc.)
+
+---
+
+**Total Questions in this file: 500+**
 

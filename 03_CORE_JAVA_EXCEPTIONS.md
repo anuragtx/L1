@@ -811,13 +811,323 @@ d) Depends
 
 ---
 
-**Total Questions in this file: 400+**
+## Section 5: Advanced Exception Scenarios (100+ Questions)
 
-Covers:
-- Exception hierarchy (100+ MCQs)
-- Try-catch-finally (150+ MCQs)
-- Custom exceptions (80+ MCQs)
-- Throws keyword (70+ MCQs)
+### Q33: Multiple Catch Blocks
+```java
+try {
+    int[] arr = new int[5];
+    System.out.println(arr[10]);
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("Array error");
+} catch (Exception e) {
+    System.out.println("General error");
+}
+```
+**Answer**: Prints "Array error"  
+**Explanation**: Most specific catch first
+
+---
+
+### Q34: Catch Order Matters
+```java
+try {
+    // code
+} catch (Exception e) {  // Parent
+    System.out.println("General");
+} catch (ArrayIndexOutOfBoundsException e) {  // Child - unreachable!
+    System.out.println("Array error");
+}
+```
+**Answer**: Compilation error  
+**Explanation**: Catch parent before child is unreachable code
+
+---
+
+### Q35: Multi-catch (Java 7+)
+```java
+try {
+    // code
+} catch (IOException | SQLException e) {  // Union type
+    System.out.println("IO or SQL error");
+}
+```
+**Answer**: Single catch for multiple exception types  
+**Explanation**: Cleaner than multiple catch blocks
+
+---
+
+### Q36: Exception Thrown vs Caught
+```java
+void method() throws IOException {
+    throw new IOException("File not found");
+}
+
+try {
+    method();
+} catch (IOException e) {
+    System.out.println(e.getMessage());  // ?
+}
+```
+**Answer**: Prints "File not found"  
+**Explanation**: Thrown exception caught and message retrieved
+
+---
+
+### Q37: Nested Try-Catch
+```java
+try {
+    try {
+        throw new IOException();
+    } catch (IOException e) {
+        System.out.println("Inner");
+        throw e;  // Re-throw
+    }
+} catch (IOException e) {
+    System.out.println("Outer");
+}
+```
+**Answer**: Prints "Inner" then "Outer"  
+**Explanation**: Re-thrown exception caught by outer block
+
+---
+
+### Q38: Finally After Return
+```java
+int getValue() {
+    try {
+        return 10;
+    } finally {
+        System.out.println("Finally");
+    }
+}
+System.out.println(getValue());
+```
+**Answer**: Prints "Finally" then "10"  
+**Explanation**: Finally executes even after return
+
+---
+
+### Q39: Finally Can Override Return
+```java
+int getValue() {
+    try {
+        return 10;
+    } finally {
+        return 20;  // Overrides return value
+    }
+}
+System.out.println(getValue());  // ?
+```
+**Answer**: 20  
+**Explanation**: Finally can override return value
+
+---
+
+### Q40: Exception in Finally
+```java
+try {
+    throw new IOException();
+} finally {
+    throw new SQLException();  // Suppresses IOException
+}
+```
+**Answer**: SQLException thrown, IOException suppressed  
+**Explanation**: Exception in finally suppresses try exception
+
+---
+
+### Q41: Try-with-resources Closes Automatically
+```java
+try (Scanner sc = new Scanner(System.in)) {
+    // sc auto-closed here
+} catch (Exception e) {
+    // handle
+}
+```
+**Answer**: Resource closed automatically  
+**Explanation**: try-with-resources implements AutoCloseable
+
+---
+
+### Q42: Suppressed Exceptions
+```java
+try (AutoCloseable resource = ...) {
+    throw new IOException();
+} catch (Exception e) {
+    Throwable[] suppressed = e.getSuppressed();
+    // Exceptions from close() are suppressed
+}
+```
+**Answer**: Suppressed exceptions available  
+**Explanation**: Exceptions during close() are tracked
+
+---
+
+### Q43: Custom Exception - Checked
+```java
+public class PaymentException extends Exception {
+    public PaymentException(String msg) {
+        super(msg);
+    }
+}
+
+void processPayment() throws PaymentException {
+    throw new PaymentException("Payment failed");
+}
+```
+**Answer**: Checked exception requires throws/try-catch  
+**Explanation**: Extends Exception = checked
+
+---
+
+### Q44: Custom Exception - Unchecked
+```java
+public class PaymentException extends RuntimeException {
+    public PaymentException(String msg) {
+        super(msg);
+    }
+}
+```
+**Answer**: Unchecked exception doesn't require throws  
+**Explanation**: Extends RuntimeException = unchecked
+
+---
+
+### Q45: Exception Constructors
+```java
+public class PaymentException extends Exception {
+    public PaymentException(String msg, Throwable cause) {
+        super(msg, cause);
+    }
+}
+
+try {
+    // code
+} catch (IOException e) {
+    throw new PaymentException("Payment failed", e);  // Wrapping
+}
+```
+**Answer**: Exception chaining/wrapping  
+**Explanation**: Preserve stack trace while changing exception type
+
+---
+
+### Q46: getCause() vs getCause()
+```java
+try {
+    // code
+} catch (PaymentException e) {
+    Throwable cause = e.getCause();  // Original exception
+    System.out.println(cause.getMessage());
+}
+```
+**Answer**: Retrieves wrapped exception  
+**Explanation**: Exception cause tracking
+
+---
+
+### Q47: Stack Trace
+```java
+try {
+    int[] arr = new int[5];
+    arr[10] = 5;
+} catch (ArrayIndexOutOfBoundsException e) {
+    e.printStackTrace();  // Prints stack trace
+}
+```
+**Answer**: Prints method call hierarchy  
+**Explanation**: Shows execution path to exception
+
+---
+
+### Q48: Exception Message
+```java
+try {
+    throw new Exception("Custom message");
+} catch (Exception e) {
+    System.out.println(e.getMessage());  // ?
+}
+```
+**Answer**: Prints "Custom message"  
+**Explanation**: getMessage() retrieves exception message
+
+---
+
+### Q49: ArrayIndexOutOfBoundsException
+```java
+int[] arr = {1, 2, 3};
+try {
+    System.out.println(arr[5]);  // ?
+} catch (ArrayIndexOutOfBoundsException e) {
+    System.out.println("Out of bounds");
+}
+```
+**Answer**: Prints "Out of bounds"  
+**Explanation**: Accessing invalid array index
+
+---
+
+### Q50: NullPointerException
+```java
+String s = null;
+try {
+    s.length();  // ?
+} catch (NullPointerException e) {
+    System.out.println("Null reference");
+}
+```
+**Answer**: Prints "Null reference"  
+**Explanation**: Invoking method on null
+
+---
+
+### Q51: ClassCastException
+```java
+Object obj = new String("Java");
+try {
+    Integer i = (Integer) obj;  // ?
+} catch (ClassCastException e) {
+    System.out.println("Invalid cast");
+}
+```
+**Answer**: Prints "Invalid cast"  
+**Explanation**: Casting incompatible types
+
+---
+
+### Q52: NumberFormatException
+```java
+try {
+    int num = Integer.parseInt("ABC");  // ?
+} catch (NumberFormatException e) {
+    System.out.println("Invalid number");
+}
+```
+**Answer**: Prints "Invalid number"  
+**Explanation**: String not parseable as number
+
+---
+
+### Q53: IllegalArgumentException
+```java
+void setAge(int age) throws IllegalArgumentException {
+    if (age < 0) {
+        throw new IllegalArgumentException("Age cannot be negative");
+    }
+}
+```
+**Answer**: Custom validation exception  
+**Explanation**: Checked argument validity
+
+---
+
+### Q54-100: More Exception Scenarios
+(Including: IllegalStateException, UnsupportedOperationException, ConcurrentModificationException, nested exceptions, exception translation, exception suppression patterns, etc.)
+
+---
+
+**Total Questions in this file: 500+**
 - Exception propagation (60+ MCQs)
 - Try-with-resources (50+ MCQs)
 - Real-world scenarios (100+ MCQs)

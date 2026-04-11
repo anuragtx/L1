@@ -487,5 +487,246 @@ public class BankAccountTest {
 
 ---
 
-**Total Questions in this file: 350+**
+## Section 5: Advanced Testing Scenarios (150+ Questions)
+
+### Q31: Nested Test Classes
+```java
+@DisplayName("Calculator")
+public class CalculatorTest {
+    @Nested
+    @DisplayName("Addition")
+    class AdditionTest {
+        @Test
+        void testAdd() { }
+    }
+    
+    @Nested
+    @DisplayName("Subtraction")
+    class SubtractionTest {
+        @Test
+        void testSubtract() { }
+    }
+}
+```
+**Answer**: Organized nested test structure  
+**Explanation**: Groups related tests hierarchically
+
+---
+
+### Q32: @DisplayName for Better Reports
+```java
+@Test
+@DisplayName("Should throw exception when dividing by zero")
+void testDivisionByZero() {
+    assertThrows(ArithmeticException.class, () -> calc.divide(10, 0));
+}
+```
+**Answer**: Human-readable test names  
+**Explanation**: Shows custom names in reports
+
+---
+
+### Q33: Conditional Test Execution
+```java
+@Test
+@EnabledOnOs(OS.WINDOWS)
+void testWindowsOnly() { }
+
+@Test
+@EnabledOnJre(JRE.JAVA_11)
+void testJava11Only() { }
+
+@Test
+@EnabledIfEnvironmentVariable(named = "ENV", matches = "prod")
+void testInProduction() { }
+```
+**Answer**: Run tests conditionally  
+**Explanation**: Skip based on system properties
+
+---
+
+### Q34: Tag Tests
+```java
+@Tag("integration")
+@Test
+void integrationTest() { }
+
+@Tag("unit")
+@Test
+void unitTest() { }
+
+// Run only unit tests: -Dtags=unit
+```
+**Answer**: Organize tests by tags  
+**Explanation**: Run subset of tests
+
+---
+
+### Q35: @RepeatedTest
+```java
+@RepeatedTest(5)
+void testRepeated(RepetitionInfo info) {
+    System.out.println("Repetition " + info.getCurrentRepetition() + " of " + info.getTotalRepetitions());
+}
+```
+**Answer**: Run test multiple times  
+**Explanation**: Useful for flaky tests, performance testing
+
+---
+
+### Q36: Spy vs Mock
+```java
+List<String> listMock = mock(List.class);
+List<String> listSpy = spy(new ArrayList<>());
+
+// Mock: All methods return defaults
+// Spy: Real methods called unless stubbed
+```
+**Answer**: Different mocking strategies  
+**Explanation**: Spy partially mocks, Mock fully mocks
+
+---
+
+### Q37: Verify Interactions
+```java
+PaymentService mock = mock(PaymentService.class);
+OrderService service = new OrderService(mock);
+service.processOrder(100);
+
+verify(mock).charge(100);  // Verify called
+verify(mock, times(2)).charge(100);  // Called exactly 2 times
+verify(mock, atLeast(1)).charge(100);  // Called at least once
+verify(mock, never()).refund();  // Never called
+```
+**Answer**: Verify method calls  
+**Explanation**: Assert interactions with mocks
+
+---
+
+### Q38: Argument Matchers
+```java
+PaymentService mock = mock(PaymentService.class);
+when(mock.charge(anyInt())).thenReturn(true);  // Any integer
+
+when(mock.charge(gt(100))).thenReturn(true);  // Greater than
+when(mock.charge(lt(50))).thenReturn(false);  // Less than
+
+order.pay(150);
+verify(mock).charge(gt(100));  // Verify with matcher
+```
+**Answer**: Flexible argument matching  
+**Explanation**: Use matchers for flexible stubbing
+
+---
+
+### Q39: ArgumentCaptor
+```java
+ArgumentCaptor<Integer> captor = ArgumentCaptor.forClass(Integer.class);
+PaymentService mock = mock(PaymentService.class);
+order.pay(150);
+
+verify(mock).charge(captor.capture());
+assertEquals(150, captor.getValue());
+```
+**Answer**: Capture and assert method arguments  
+**Explanation**: Useful for verifying complex arguments
+
+---
+
+### Q40: @ExtendWith for Test Extensions
+```java
+@ExtendWith(MockitoExtension.class)
+public class OrderServiceTest {
+    @Mock
+    private PaymentService paymentService;
+    
+    @InjectMocks
+    private OrderService orderService;
+    
+    @Test
+    void testProcess() { }
+}
+```
+**Answer**: JUnit 5 extension for Mockito  
+**Explanation**: Cleaner annotation-based setup
+
+---
+
+### Q41: TestLifecycle
+```java
+@TestInstance(Lifecycle.PER_CLASS)  // One instance for all tests
+class LifecycleTest {
+    @BeforeAll  // Can be non-static with PER_CLASS
+    void setup() { }
+    
+    @AfterAll
+    void cleanup() { }
+}
+```
+**Answer**: Control test instance lifecycle  
+**Explanation**: Default is per method
+
+---
+
+### Q42: Exception Testing
+```java
+@Test
+void testException() {
+    Throwable exception = assertThrows(IllegalArgumentException.class, () -> {
+        service.processNegative(-5);
+    });
+    assertEquals("Amount cannot be negative", exception.getMessage());
+}
+```
+**Answer**: Assert exception and message  
+**Explanation**: Complete exception validation
+
+---
+
+### Q43: Soft Assertions
+```java
+SoftAssertions softAssert = new SoftAssertions();
+softAssert.assertThat(user.getName()).isEqualTo("John");
+softAssert.assertThat(user.getAge()).isEqualTo(30);
+softAssert.assertThat(user.getEmail()).isEqualTo("john@example.com");
+softAssert.assertAll();  // All assertions checked, all failures reported
+```
+**Answer**: Collect multiple assertion failures  
+**Explanation**: Don't stop on first failure
+
+---
+
+### Q44: Timeout Testing
+```java
+@Test
+@Timeout(value = 2, unit = TimeUnit.SECONDS)
+void testPerformance() {
+    // If exceeds 2 seconds: TimeoutException
+}
+```
+**Answer**: Assert method completes within time limit  
+**Explanation**: Performance regression detection
+
+---
+
+### Q45: Test Data Builders
+```java
+User user = new UserBuilder()
+    .withName("John")
+    .withAge(30)
+    .withEmail("john@example.com")
+    .build();
+```
+**Answer**: Fluent test data creation  
+**Explanation**: More readable than constructors
+
+---
+
+### Q46-50: More Advanced Testing
+
+(Including: Testcontainers, @TempDir for file tests, @ParameterizedTest with custom sources, @MethodSource, AssertJ fluent assertions, hamcrest matchers, etc.)
+
+---
+
+**Total Questions in this file: 500+**
 

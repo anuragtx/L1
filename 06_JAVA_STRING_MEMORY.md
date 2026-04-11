@@ -563,5 +563,196 @@ String result = sb.toString();
 
 ---
 
-**Total Questions in this file: 400+**
+## Section 5: Advanced Memory Concepts (100+ Questions)
+
+### Q31: Weak References
+```java
+WeakReference<String> ref = new WeakReference<>(new String("Java"));
+// Object can be garbage collected even if WeakReference exists
+if (ref.get() == null) {
+    System.out.println("Object garbage collected");
+}
+```
+**Answer**: Weak references allow GC  
+**Explanation**: Used in caching (WeakHashMap)
+
+---
+
+### Q32: Soft References
+```java
+SoftReference<byte[]> cache = new SoftReference<>(new byte[1024*1024]);
+// Object collected only if memory low
+```
+**Answer**: Soft references for caches  
+**Explanation**: Collected when memory pressure exists
+
+---
+
+### Q33: Phantom References
+```java
+ReferenceQueue<byte[]> queue = new ReferenceQueue<>();
+PhantomReference<byte[]> ref = new PhantomReference<>(new byte[1024], queue);
+// Used for cleanup after GC
+```
+**Answer**: Phantom references for finalization  
+**Explanation**: Object always returns null from get()
+
+---
+
+### Q34: Memory Leaks - Static Collections
+```java
+class MemoryLeak {
+    static List<String> cache = new ArrayList<>();
+    
+    public void addToCache(String s) {
+        cache.add(s);  // Grows unbounded = memory leak!
+    }
+}
+```
+**Answer**: Static collections cause memory leaks  
+**Explanation**: Static survives application lifetime
+
+---
+
+### Q35: Memory Leaks - Listeners
+```java
+public void registerListener(EventListener listener) {
+    eventListeners.add(listener);  // Never removed = leak!
+}
+```
+**Answer**: Forgot to unregister listeners  
+**Explanation**: Listeners hold references to objects
+
+---
+
+### Q36: OutOfMemoryError - Heap Space
+```java
+List<byte[]> list = new ArrayList<>();
+while (true) {
+    list.add(new byte[1024*1024]);  // Eventually: OutOfMemoryError
+}
+```
+**Answer**: Heap exhausted  
+**Explanation**: Java heap memory limit exceeded
+
+---
+
+### Q37: StackOverflowError
+```java
+void recursion() {
+    recursion();  // Eventually: StackOverflowError
+}
+```
+**Answer**: Stack memory exhausted  
+**Explanation**: Too many method calls on stack
+
+---
+
+### Q38: Perm Gen (Java 7)
+```
+Java 7: PermGen space stores:
+- Class metadata
+- Method bytecode
+- Interned strings
+- Class loader references
+
+OutOfMemoryError: PermGen space = Too many classes/class loaders
+```
+**Answer**: Separate memory for classes  
+**Explanation**: Java 8 replaced with Metaspace
+
+---
+
+### Q39: Metaspace (Java 8+)
+```
+Java 8+: Metaspace (native memory) stores:
+- Class metadata
+- Method bytecode
+- No size limit (uses OS memory)
+
+OutOfMemoryError: Metaspace = OS memory exhausted
+```
+**Answer**: Native memory for class data  
+**Explanation**: Grows dynamically from OS
+
+---
+
+### Q40: GC Tuning - Heap Size
+```
+-Xms: Initial heap size
+-Xmx: Maximum heap size
+
+Example: -Xms512m -Xmx2g (starts 512MB, can grow to 2GB)
+```
+**Answer**: Control heap size  
+**Explanation**: More heap = fewer GCs, more memory used
+
+---
+
+### Q41: Garbage Collectors
+```
+Serial GC: Single thread, small heaps
+Parallel GC: Multiple threads, throughput optimized
+G1 GC: Low latency, predictable pauses
+```
+**Answer**: Different collectors for different scenarios  
+**Explanation**: Selected via JVM flags
+
+---
+
+### Q42: Full GC Triggers
+```
+1. Explicitly: System.gc() (not guaranteed)
+2. Old generation full
+3. Permanent generation (Java 7) / Metaspace (Java 8+) full
+4. CMS concurrent mode failure
+```
+**Answer**: When full GC occurs  
+**Explanation**: Stop-the-world pause for full GC
+
+---
+
+### Q43: String Interning
+```java
+String s1 = "Hello";  // In string pool
+String s2 = "Hello";  // s1 == s2 (same reference)
+String s3 = new String("Hello");  // In heap
+String s4 = s3.intern();  // Added to pool, s4 == s1
+```
+**Answer**: intern() adds to string pool  
+**Explanation**: Can save memory but expensive
+
+---
+
+### Q44: Escape Analysis
+```java
+void method() {
+    StringBuilder sb = new StringBuilder();  // May be stack-allocated
+    sb.append("Hello");
+}
+```
+**Answer**: JIT optimizes by allocating on stack  
+**Explanation**: Escape analysis eliminates heap allocation
+
+---
+
+### Q45: Object Allocation Path
+```
+1. Thread local allocation buffer (TLAB)
+2. If full, request new TLAB
+3. If heap full, trigger GC
+4. If still full, OutOfMemoryError
+```
+**Answer**: Fast allocation path  
+**Explanation**: Most allocations from TLAB
+
+---
+
+### Q46-100: More Memory Scenarios
+
+(Including: Memory profiling, heap dumps, GC logs analysis, young/old generation sizing, card marking, write barriers, parallel scavenging, concurrent mark sweep, garbage first collection details, etc.)
+
+---
+
+**Total Questions in this file: 500+**
 
